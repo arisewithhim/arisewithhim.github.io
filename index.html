@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arise With Him</title>
+<meta name="description" content="Preaching the Risen Christ: sermon-style articles and a map of the Bible we have preached through.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home">
+
+<main class="home-hero">
+  <section class="intro" aria-label="Logo">
+    <img class="logo" src="images/logo.png" alt="Pentecost flame, cross and roots: the Arise With Him logo">
+  </section>
+
+  <section class="intro-text">
+    <h1 class="home-title"><span class="line" data-i18n="home_1">Arise</span><span class="line" data-i18n="home_2">With</span><span class="line" data-i18n="home_3">Him.</span></h1>
+    <p class="tagline" data-i18n="tagline">Preaching the Risen Christ</p>
+    <nav class="home-actions" aria-label="Main">
+      <a class="btn" href="#articles" data-i18n="read_now">Read Now</a>
+      <a class="btn" href="about.html" data-i18n="about">About</a>
+      <a class="btn wide" href="bible.html" data-i18n="bible_map">Bible-Article Map</a>
+    </nav>
+  </section>
+</main>
+
+<section id="articles" class="feed" aria-labelledby="feed-title">
+  <div class="feed-head">
+    <h2 id="feed-title" class="feed-title" data-i18n="feed_title">All Articles</h2>
+    <label for="q" class="sr-only" data-i18n="search_label">Search articles</label>
+    <input id="q" class="search" type="search" placeholder="Search by title, passage or tag" data-i18n-attr="placeholder:search_placeholder" autocomplete="off">
+    <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag" data-i18n-attr="aria-label:tags_label"></div>
+    <div class="sort-row">
+      <label for="sort" data-i18n="sort">Sort</label>
+      <select id="sort" class="select">
+        <option value="newest" data-i18n="sort_newest">Newest first</option>
+        <option value="oldest" data-i18n="sort_oldest">Oldest first</option>
+        <option value="title" data-i18n="sort_title">Title A to Z</option>
+      </select>
+      <p class="result-count" id="count" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="feed-end">
+    <a href="bible.html" data-i18n="see_map">See the Bible-Article Map</a>
+  </p>
+</section>
+
+<footer class="site-footer" data-i18n="footer">© Arise With Him · Aaron Thomas</footer>
+
+<script src="js/prefs.js"></script>
+<script src="js/common.js"></script>
+<script src="js/articles.js"></script>
+</body>
+</html>

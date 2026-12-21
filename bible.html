@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bible-Article Map · Arise With Him</title>
+<meta name="description" content="How much of the Bible has been preached so far, by book and by article.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img class="brand-mark" src="images/logo.png" alt=""><span class="brand-text"><span data-i18n="brand">Arise With Him</span><small data-i18n="tagline">Preaching the Risen Christ</small></span></a>
+  <div class="header-right">
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="articles.html" data-i18n="nav_articles">All Articles</a>
+      <a href="bible.html" aria-current="page" data-i18n="nav_bible">Bible</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title" data-i18n="bible_title">Bible-Article Map</h1>
+  <p class="lede" data-i18n="bible_lede">How much of the Bible has been preached so far.</p>
+
+  <section class="stats" aria-label="Coverage summary">
+    <div class="stat"><b id="s-overall">0%</b><span data-i18n="stat_overall">Of the whole Bible</span></div>
+    <div class="stat"><b id="s-chapters">0</b><span id="s-chapters-label">chapters preached</span></div>
+    <div class="stat"><b id="s-ot">0%</b><span data-i18n="stat_ot">Old Testament</span></div>
+    <div class="stat"><b id="s-nt">0%</b><span data-i18n="stat_nt">New Testament</span></div>
+  </section>
+
+  <div class="controls">
+    <label for="q" class="sr-only" data-i18n="filter_bible">Filter by book, passage or article</label>
+    <input id="q" class="search" type="search" placeholder="Filter by book, passage or article" data-i18n-attr="placeholder:filter_bible" autocomplete="off">
+  </div>
+
+  <div class="chips" role="group" aria-label="Testament" data-i18n-attr="aria-label:testament_label">
+    <button class="chip" type="button" data-t="ALL" aria-pressed="true" data-i18n="all">All</button>
+    <button class="chip" type="button" data-t="OT" aria-pressed="false" data-i18n="ot">Old Testament</button>
+    <button class="chip" type="button" data-t="NT" aria-pressed="false" data-i18n="nt">New Testament</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="View" data-i18n-attr="aria-label:view_label">
+    <button class="tab" type="button" role="tab" id="tab-book" aria-selected="true" aria-controls="view-book" data-view="book" data-i18n="tab_book">By book</button>
+    <button class="tab" type="button" role="tab" id="tab-article" aria-selected="false" aria-controls="view-article" data-view="article" data-i18n="tab_article">By article</button>
+  </div>
+
+  <section id="view-book" role="tabpanel" aria-labelledby="tab-book">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="th_book">Book</th>
+            <th scope="col" data-i18n="th_testament">Testament</th>
+            <th scope="col" class="num" data-i18n="th_preached">Preached</th>
+            <th scope="col" class="num" data-i18n="th_chapters">Chapters</th>
+            <th scope="col" data-i18n="th_coverage">Coverage</th>
+          </tr>
+        </thead>
+        <tbody id="book-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-article" role="tabpanel" aria-labelledby="tab-article" hidden>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="th_date">Date</th>
+            <th scope="col" data-i18n="th_article">Article</th>
+            <th scope="col" data-i18n="th_passages">Passages</th>
+            <th scope="col" class="num" data-i18n="th_new">New chapters</th>
+            <th scope="col" data-i18n="th_cumulative">Bible covered so far</th>
+          </tr>
+        </thead>
+        <tbody id="article-rows"></tbody>
+      </table>
+    </div>
+    <p class="note" data-i18n="order_note">Articles are ordered by date, oldest first.</p>
+  </section>
+
+  <p class="note" id="unrecognised"></p>
+</main>
+
+<footer class="site-footer" data-i18n="footer">© Arise With Him · Aaron Thomas</footer>
+
+<script src="js/prefs.js"></script>
+<script src="js/common.js"></script>
+<script src="js/bible.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Articles · Arise With Him</title>
+<meta name="description" content="Every article from Arise With Him. Search by title, passage or tag.">
+<link rel="icon" href="images/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><img class="brand-mark" src="images/logo.png" alt=""><span class="brand-text"><span data-i18n="brand">Arise With Him</span><small data-i18n="tagline">Preaching the Risen Christ</small></span></a>
+  <div class="header-right">
+    <nav class="site-nav" aria-label="Main">
+      <a href="about.html" data-i18n="nav_about">About</a>
+      <a href="articles.html" aria-current="page" data-i18n="nav_articles">All Articles</a>
+      <a href="bible.html" data-i18n="nav_bible">Bible</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1 class="page-title" data-i18n="nav_articles">All Articles</h1>
+
+  <label for="q" class="sr-only" data-i18n="search_label">Search articles</label>
+  <input id="q" class="search" type="search" placeholder="Search by title, passage or tag" data-i18n-attr="placeholder:search_placeholder" autocomplete="off">
+  <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag" data-i18n-attr="aria-label:tags_label"></div>
+  <div class="sort-row">
+    <label for="sort" data-i18n="sort">Sort</label>
+    <select id="sort" class="select">
+      <option value="newest" data-i18n="sort_newest">Newest first</option>
+      <option value="oldest" data-i18n="sort_oldest">Oldest first</option>
+      <option value="title" data-i18n="sort_title">Title A to Z</option>
+    </select>
+    <p class="result-count" id="count" aria-live="polite"></p>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+
+<footer class="site-footer" data-i18n="footer">© Arise With Him · Aaron Thomas</footer>
+
+<script src="js/prefs.js"></script>
+<script src="js/common.js"></script>
+<script src="js/articles.js"></script>
+</body>
+</html>
