@@ -1,0 +1,40 @@
+name: Sync articles from awh-content
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy articles, data and pictures from awh-content
+        env:
+          TOKEN: ${{ secrets.AWH_CONTENT_TOKEN }}
+        run: |
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/arisewithhim/awh-content.git" /tmp/awh-content
+          rsync -a --delete --exclude '.git' /tmp/awh-content/content/ content/
+          rsync -a --delete --exclude '.git' /tmp/awh-content/data/ data/
+          rsync -a --exclude '.gitkeep' --exclude 'logo.png' /tmp/awh-content/images/ images/
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name "arisewithhim"
+          git config user.email "thegraphicalchristianity@gmail.com"
+          git add -A content data images
+          if git diff --cached --quiet; then
+            echo "No new articles."
+          else
+            git commit -m "Sync articles from awh-content"
+            git push
+          fi
