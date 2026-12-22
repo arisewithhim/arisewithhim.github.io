@@ -415,3 +415,7 @@ html[lang="ml"] .stat b { font-weight: 700; line-height: 1.25; }
 body.home .feed-head .search,
 body.home .feed-head .chips,
 body.home .feed-head .sort-row { display: none; }
+
+/* Home hero: sit the text block lower, and leave air above Writings */
+.intro-text { padding-top: 6vh; }
+.feed { margin-top: 24px; }

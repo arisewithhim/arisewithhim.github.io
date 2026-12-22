@@ -13,7 +13,7 @@ const I18N = {
     bible_map: "Bible-Article Map",
     nav_about: "About",
     nav_articles: "Writings",
-    nav_bible: "Bible",
+    nav_bible: "Bible Map",
     feed_title: "Writings",
     search_label: "Search articles",
     search_placeholder: "Search by title, passage or tag",
