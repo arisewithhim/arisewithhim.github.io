@@ -419,3 +419,8 @@ body.home .feed-head .sort-row { display: none; }
 /* Home hero: sit the text block lower, and leave air above Writings */
 .intro-text { padding-top: 6vh; }
 .feed { margin-top: 24px; }
+
+/* Bible map: books not yet preached are grayed out */
+tr.unpreached td { color: #9a9a9a; }
+tr.unpreached .bar > span { background: #cfcfcf; }
+tr.unpreached .pct { color: #9a9a9a; }

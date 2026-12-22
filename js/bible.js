@@ -70,7 +70,7 @@
     );
     $("book-rows").innerHTML = list.length
       ? list.map(b => `
-        <tr>
+        <tr class="${b.c === 0 ? "unpreached" : ""}">
           <td>${escapeHtml(b.name)}</td>
           <td>${escapeHtml(t(b.testament === "OT" ? "old" : "new"))}</td>
           <td class="num">${numberFormat(b.c)}</td>
