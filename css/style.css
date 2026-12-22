@@ -424,3 +424,14 @@ body.home .feed-head .sort-row { display: none; }
 tr.unpreached td { color: #9a9a9a; }
 tr.unpreached .bar > span { background: #cfcfcf; }
 tr.unpreached .pct { color: #9a9a9a; }
+
+/* Home page: "Writings" as a quiet label, not a display heading */
+body.home .feed-title {
+  font-family: var(--text);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 20px;
+}
