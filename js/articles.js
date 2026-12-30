@@ -19,6 +19,10 @@
   let tag = params.get("tag") || "ALL";
   let sort = params.get("sort") || "newest";
   if (params.get("q")) input.value = params.get("q");
+  if (params.get("q") || params.get("tag") || params.get("sort")) {
+    const d = document.querySelector(".filters");
+    if (d) d.open = true;
+  }
   if (sortSel) sortSel.value = sort;
 
   // Tags, most used first
@@ -49,16 +53,19 @@
       .join("");
   }
 
-  function card(a) {
-    const tags = (a.tags || []).map(x => "#" + x).join(" ");
+  function row(a) {
+    const tags = (a.tags || []).map(x => "#" + x).join("  ");
+    const passages = (a.passages || []).join(" · ");
     return `
-      <article class="card">
-        <img src="${escapeHtml(a.image)}" alt="" loading="lazy" onerror="this.removeAttribute('src')">
-        <p class="meta">${escapeHtml(formatDate(a.date))}</p>
-        <h2>${escapeHtml(a.title)}</h2>
-        <p class="tags">${escapeHtml(tags)}</p>
-        <a class="btn" href="article.html?slug=${encodeURIComponent(a.slug)}">${escapeHtml(t("read_more"))}</a>
-      </article>`;
+      <a class="row" href="article.html?slug=${encodeURIComponent(a.slug)}">
+        <img class="row-thumb" src="${escapeHtml(a.image || "")}" alt="" loading="lazy" onerror="this.onerror=null;this.classList.add('is-placeholder');this.src='images/logo.png'">
+        <div class="row-main">
+          <p class="row-meta">${escapeHtml(formatDate(a.date))}${passages ? " · " + escapeHtml(passages) : ""}</p>
+          <h2 class="row-title">${escapeHtml(a.title)}</h2>
+          <p class="row-excerpt">${escapeHtml(a.excerpt || "")}</p>
+        </div>
+        <span class="row-arrow" aria-hidden="true">&rarr;</span>
+      </a>`;
   }
 
   function render() {
@@ -76,7 +83,7 @@
       : t("count_all", { n: articles.length });
 
     grid.innerHTML = items.length
-      ? items.map(card).join("")
+      ? items.map(row).join("")
       : `<p class="empty">${escapeHtml(t("no_matches"))} <button class="link-btn" type="button" id="reset">${escapeHtml(t("clear_filters"))}</button></p>`;
 
     buildTags();
@@ -123,7 +130,7 @@
   const onHome = document.body.classList.contains("home");
   function revealCards() {
     if (!onHome || !("IntersectionObserver" in window)) {
-      grid.querySelectorAll(".card").forEach(c => c.classList.add("in"));
+      grid.querySelectorAll(".row").forEach(c => c.classList.add("in"));
       return;
     }
     if (!revealCards.io) {
@@ -136,7 +143,7 @@
         });
       }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
     }
-    grid.querySelectorAll(".card:not(.in)").forEach(c => revealCards.io.observe(c));
+    grid.querySelectorAll(".row:not(.in)").forEach(c => revealCards.io.observe(c));
   }
 
   render();

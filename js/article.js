@@ -16,25 +16,68 @@
     return;
   }
 
+  // Newest first, so "next" means the next older piece to read
+  const ordered = articles.slice().sort((x, y) => (x.date < y.date ? 1 : -1));
+  const idx = ordered.findIndex(x => x.slug === a.slug);
+  const next = ordered[idx + 1] || null;
+
   document.title = a.title + " · Arise With Him";
   const tags = (a.tags || []).map(x => "#" + x).join(" ");
   const passages = (a.passages || []).join(", ");
 
   root.innerHTML = `
-    <img class="hero" src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || "")}"
-         onerror="this.removeAttribute('src')">
+    <div class="progress" id="progress" aria-hidden="true"></div>
+    ${a.image ? `<img class="hero" src="${escapeHtml(a.image)}" alt="${escapeHtml(a.imageAlt || "")}" onerror="this.onerror=null;this.classList.add('is-placeholder');this.src='images/logo.png'">` : ""}
     <h1>${escapeHtml(a.title)}</h1>
-    <p class="meta">${escapeHtml(formatDate(a.date))}${passages ? " · " + escapeHtml(passages) : ""}${tags ? " · " + escapeHtml(tags) : ""}</p>
+    <p class="meta">${escapeHtml(formatDate(a.date))}${passages ? " · " + escapeHtml(passages) : ""}${tags ? " · " + escapeHtml(tags) : ""}<span id="readtime"></span></p>
+    ${a.instagram ? `
+    <section class="carousel" aria-label="Carousel on Instagram">
+      <p class="carousel-label">Swipe through the carousel on Instagram</p>
+      <blockquote class="instagram-media" data-instgrm-permalink="${escapeHtml(a.instagram)}" data-instgrm-version="14"></blockquote>
+      <a class="carousel-open" href="${escapeHtml(a.instagram)}" target="_blank" rel="noopener">Open the carousel on Instagram &rarr;</a>
+    </section>` : ""}
     <div class="body" id="body">${escapeHtml(t("loading"))}</div>
+    ${next ? `
+    <aside class="next" aria-label="Next reading">
+      <p class="next-label">Next reading</p>
+      <a class="next-link" href="article.html?slug=${encodeURIComponent(next.slug)}">
+        <span class="next-title">${escapeHtml(next.title)}</span>
+        <span class="next-arrow" aria-hidden="true">&rarr;</span>
+      </a>
+    </aside>` : ""}
     <a class="back" href="articles.html" data-i18n="back">${escapeHtml(t("back"))}</a>`;
 
-  // The article text is HTML from content/, in the language it was written in
+  // Load the article text (HTML from content/)
   try {
     const res = await fetch("content/" + encodeURIComponent(a.slug) + ".html", { cache: "no-cache" });
     if (!res.ok) throw new Error("missing");
     const html = await res.text();
-    document.getElementById("body").innerHTML = html;
+    const body = document.getElementById("body");
+    body.innerHTML = html;
+
+    // Reading time at about 220 words a minute
+    const words = (body.textContent || "").trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 220));
+    document.getElementById("readtime").textContent = ` · ${mins} min read`;
   } catch (e) {
     document.getElementById("body").innerHTML = `<p>${escapeHtml(t("text_missing"))}</p>`;
   }
+
+  // Instagram's embed script turns the blockquote into the live carousel
+  if (a.instagram) {
+    const s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.instagram.com/embed.js";
+    document.body.appendChild(s);
+  }
+
+  // Thin progress line at the top of the page
+  const bar = document.getElementById("progress");
+  function updateProgress() {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, h.scrollTop / max) : 0})`;
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
 })();

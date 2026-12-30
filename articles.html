@@ -17,7 +17,9 @@
   <div class="header-right">
     <nav class="site-nav" aria-label="Main">
       <a href="articles.html" aria-current="page" data-i18n="nav_articles">Writings</a>
+      <!-- Bible Map: paused for now. Restore this line to bring it back.
       <a href="bible.html" data-i18n="nav_bible">Bible Map</a>
+      -->
       <a href="https://www.instagram.com/arise.with.him/" target="_blank" rel="noopener">Instagram</a>
       <a href="about.html" data-i18n="nav_about">About</a>
     </nav>
@@ -27,18 +29,23 @@
 <main class="wrap">
   <h1 class="page-title" data-i18n="nav_articles">Writings</h1>
 
-  <label for="q" class="sr-only" data-i18n="search_label">Search articles</label>
-  <input id="q" class="search" type="search" placeholder="Search by title, passage or tag" data-i18n-attr="placeholder:search_placeholder" autocomplete="off">
-  <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag" data-i18n-attr="aria-label:tags_label"></div>
-  <div class="sort-row">
-    <label for="sort" data-i18n="sort">Sort</label>
-    <select id="sort" class="select">
-      <option value="newest" data-i18n="sort_newest">Newest first</option>
-      <option value="oldest" data-i18n="sort_oldest">Oldest first</option>
-      <option value="title" data-i18n="sort_title">Title A to Z</option>
-    </select>
-    <p class="result-count" id="count" aria-live="polite"></p>
-  </div>
+  <details class="filters">
+    <summary class="filters-toggle">Search and filter</summary>
+    <div class="filters-body">
+    <label for="q" class="sr-only" data-i18n="search_label">Search articles</label>
+    <input id="q" class="search" type="search" placeholder="Search by title, passage or tag" data-i18n-attr="placeholder:search_placeholder" autocomplete="off">
+    <div class="chips" id="tag-chips" role="group" aria-label="Filter by tag" data-i18n-attr="aria-label:tags_label"></div>
+    <div class="sort-row">
+      <label for="sort" data-i18n="sort">Sort</label>
+      <select id="sort" class="select">
+        <option value="newest" data-i18n="sort_newest">Newest first</option>
+        <option value="oldest" data-i18n="sort_oldest">Oldest first</option>
+        <option value="title" data-i18n="sort_title">Title A to Z</option>
+      </select>
+      <p class="result-count" id="count" aria-live="polite"></p>
+    </div>
+    </div>
+  </details>
 
   <div class="grid" id="grid"></div>
 </main>
