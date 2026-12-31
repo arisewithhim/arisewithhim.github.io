@@ -22,6 +22,15 @@
   const next = ordered[idx + 1] || null;
 
   document.title = a.title + " · Arise With Him";
+
+  // Articles marked noindex stay readable but are kept out of search results
+  if (a.noindex) {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex";
+    document.head.appendChild(robots);
+  }
+
   const tags = (a.tags || []).map(x => "#" + x).join(" ");
   const passages = (a.passages || []).join(", ");
 
