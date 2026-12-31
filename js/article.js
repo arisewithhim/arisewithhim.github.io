@@ -1,3 +1,13 @@
+function setMeta(attr, key, value) {
+  let m = document.querySelector(`meta[${attr}="${key}"]`);
+  if (!m) {
+    m = document.createElement("meta");
+    m.setAttribute(attr, key);
+    document.head.appendChild(m);
+  }
+  m.setAttribute("content", value);
+}
+
 (async function () {
   const root = document.getElementById("article");
   const slug = new URLSearchParams(location.search).get("slug");
@@ -22,6 +32,20 @@
   const next = ordered[idx + 1] || null;
 
   document.title = a.title + " · Arise With Him";
+
+  // Search and sharing details, unique to each article
+  const pageUrl = "https://arisewithhim.github.io/article.html?slug=" + encodeURIComponent(a.slug);
+  setMeta("name", "description", a.excerpt || "");
+  setMeta("property", "og:title", a.title + " · Arise With Him");
+  setMeta("property", "og:description", a.excerpt || "");
+  setMeta("property", "og:url", pageUrl);
+  let canon = document.querySelector('link[rel="canonical"]');
+  if (!canon) {
+    canon = document.createElement("link");
+    canon.rel = "canonical";
+    document.head.appendChild(canon);
+  }
+  canon.href = pageUrl;
 
   // Articles marked noindex stay readable but are kept out of search results
   if (a.noindex) {
