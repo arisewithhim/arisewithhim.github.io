@@ -12,7 +12,8 @@
         "church-history"
       ],
       "passages": [],
-      "featured": false
+      "featured": false,
+      "noindex": true
     },
     {
       "slug": "what-do-i-still-lack",
