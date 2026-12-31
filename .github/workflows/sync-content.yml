@@ -27,11 +27,14 @@ jobs:
           rsync -a --delete --exclude '.git' /tmp/awh-content/data/ data/
           rsync -a --exclude '.gitkeep' --exclude 'logo.png' /tmp/awh-content/images/ images/
 
+      - name: Rebuild sitemap
+        run: python3 scripts/build-sitemap.py
+
       - name: Commit if anything changed
         run: |
           git config user.name "arisewithhim"
           git config user.email "thegraphicalchristianity@gmail.com"
-          git add -A content data images
+          git add -A content data images sitemap.xml
           if git diff --cached --quiet; then
             echo "No new articles."
           else
